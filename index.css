@@ -2244,7 +2244,7 @@ img { display: block; max-width: 100%; }
 }
 .prog-batch-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 20px;
 }
 
@@ -2253,7 +2253,7 @@ img { display: block; max-width: 100%; }
   border-radius: 16px;
   padding: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 0;
   border: 2px solid rgba(255,255,255,0.08);
   background: rgba(255,255,255,0.04);
@@ -2263,9 +2263,11 @@ img { display: block; max-width: 100%; }
 .prog-batch-card:hover {
   transform: translateY(-4px);
 }
-/* Placeholder image at 4:5 (Instagram portrait) */
+/* 4:5 poster thumbnail beside the details; links to the full-size poster */
 .prog-batch-img {
-  width: 100%;
+  width: 44%;
+  max-width: 164px;
+  align-self: flex-start;
   aspect-ratio: 4 / 5;
   background: rgba(255,255,255,0.07);
   display: flex;
@@ -2274,6 +2276,10 @@ img { display: block; max-width: 100%; }
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
+}
+a.prog-batch-img:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: -3px;
 }
 .prog-batch-img img {
   width: 100%;
@@ -2301,11 +2307,17 @@ img { display: block; max-width: 100%; }
   color: var(--offwhite);
 }
 .prog-batch-card-body {
-  padding: 24px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
   flex: 1;
+  min-width: 0;
+}
+.prog-batch-card-body .prog-batch-time { margin-bottom: 2px; }
+.prog-batch-card-body .btn-waitlist {
+  padding: 9px 12px;
+  white-space: nowrap;
 }
 
 /* --- Completed Card --- */
@@ -2394,13 +2406,6 @@ img { display: block; max-width: 100%; }
 .btn-waitlist:hover {
   background: #ffe033;
   transform: translateY(-2px);
-}
-
-@media (max-width: 600px) {
-  .prog-batch-card {
-    flex: 0 0 172px;
-    min-width: 172px;
-  }
 }
 
 /* ── Post Read CTA Section ───────────────────────────────────── */
