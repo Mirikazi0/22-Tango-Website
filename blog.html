@@ -539,6 +539,7 @@
   </footer>
 
   <!-- DYNAMIC POST LOADER JS -->
+  <script src="assets/web/fast-images.js"></script>
   <script>
     // Configuration
     const POSTS_DIR = 'content/blog/';
@@ -712,7 +713,7 @@
           const imgSrc = post.image.startsWith('http') || post.image.startsWith('assets') || post.image.startsWith('/assets')
             ? post.image 
             : `/content/blog/${post.image}`;
-          imgBlockStyle = `style="background-image: url('${imgSrc}'); background-size: cover; background-position: center;"`;
+          imgBlockStyle = `style="background-image: url('${fastImage(imgSrc)}'); background-size: cover; background-position: center;"`;
         } else {
           // Color fallback gradients mapping to color key
           const colorClassMap = {

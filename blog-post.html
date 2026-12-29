@@ -298,6 +298,7 @@
   </footer>
 
   <!-- DYNAMIC POST LOADER JS -->
+  <script src="assets/web/fast-images.js"></script>
   <script>
     // Configuration
     const mockPosts = [
@@ -470,14 +471,15 @@
           
           const heroSec = document.querySelector('.post-hero');
           if (heroSec) {
-            heroSec.style.backgroundImage = `linear-gradient(rgba(20,18,16,0.85), rgba(20,18,16,0.95)), url('${imgSrc}')`;
+            heroSec.style.backgroundImage = `linear-gradient(rgba(20,18,16,0.85), rgba(20,18,16,0.95)), url('${fastImage(imgSrc)}')`;
             heroSec.style.backgroundSize = 'cover';
             heroSec.style.backgroundPosition = 'center';
             heroSec.classList.add('has-bg');
           }
         }
 
-        document.getElementById('post-content-area').innerHTML = renderMarkdownToHTML(matchedPost.body);
+        document.getElementById('post-content-area').innerHTML = renderMarkdownToHTML(matchedPost.body)
+          .replace(/<img ([^>]*?)src="([^"]+)"/g, (m, attrs, src) => `<img loading="lazy" decoding="async" ${attrs}src="${fastImage(src)}"`);
       } else {
         showError("Post not found.");
       }

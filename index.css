@@ -175,12 +175,19 @@ img { display: block; max-width: 100%; }
   inset: 0;
   background-image: 
     linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.95) 100%),
-    url('heroimage-try.jpg');
+    url('assets/web/hero-1920.webp');
   background-size: cover;
   background-position: center;
   opacity: 0.35; /* Increased opacity since the gradient keeps the edges/background safely black */
   z-index: 0;
   pointer-events: none;
+}
+@media (max-width: 640px) {
+  #hero::before {
+    background-image:
+      linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.95) 100%),
+      url('assets/web/hero-900.webp');
+  }
 }
 .hero-video-bg {
   position: absolute;
@@ -207,7 +214,7 @@ img { display: block; max-width: 100%; }
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   opacity: 0.35;
   pointer-events: none;
   z-index: 1; /* Match overlay level so noise floats above video too */
@@ -1405,7 +1412,7 @@ img { display: block; max-width: 100%; }
   .artifact-block { width: 240px; height: 240px; }
   .btn-cta-lg { width: 100%; justify-content: center; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-  .footer-brand, .footer-nav-col, .footer-contact-col { grid-column: 1; margin: 0; }
+  .footer-brand, .footer-nav-col, .footer-contact-col { grid-column: 1 !important; margin: 0; } /* overrides inline desktop columns */
   .footer-bottom-inner { flex-direction: column; text-align: center; gap: 16px; }
   .footer-legal { justify-content: center; }
 }
