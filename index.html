@@ -268,50 +268,22 @@
   <!-- ③ THE PLEDGE -->
   <section id="pledge" aria-labelledby="pledge-heading">
     <div class="container">
-
-      <div class="pledge-header">
-        <span class="pledge-overline">Our Commitment</span>
-        <h2 class="pledge-headline" id="pledge-heading">The 22 Tango<br />Learning Pledge</h2>
-      </div>
-
-      <div class="pledge-manifesto">
-
-        <div class="pledge-row" id="pledge-row-1">
-          <span class="pledge-num" aria-hidden="true">01</span>
-          <div class="pledge-title-col">
-            <h3 class="pledge-row-title">Your Own<br />Creative Timeline</h3>
-          </div>
-          <div class="pledge-body-col">
-            <p>You are exactly where you need to be. There is no such thing as "too late" or "not talented enough" in
-              our rooms. Creativity unfolds at its own natural pace, and whenever you show up is the perfect time to
-              begin.</p>
-          </div>
-        </div>
-
-        <div class="pledge-row" id="pledge-row-2">
-          <span class="pledge-num" aria-hidden="true">02</span>
-          <div class="pledge-title-col">
-            <h3 class="pledge-row-title">Honoring the<br />Human First</h3>
-          </div>
-          <div class="pledge-body-col">
-            <p>There is no commercial mold to fit into here. We are here to support your unique voice and personal
-              growth, treating you as a human being with something meaningful to say, never as a product to be shaped.
-            </p>
-          </div>
-        </div>
-
-        <div class="pledge-row" id="pledge-row-3">
-          <span class="pledge-num" aria-hidden="true">03</span>
-          <div class="pledge-title-col">
-            <h3 class="pledge-row-title">A Focus on<br />the Inner Journey</h3>
-          </div>
-          <div class="pledge-body-col">
-            <p>You can completely relax here. We swap the pressure of public recitals for the comfort of a quiet,
-              focused studio space. We believe music is best explored when you are creating purely for yourself, not for
-              a crowd.</p>
-          </div>
-        </div>
-
+      <div class="pledge-letter">
+        <h2 class="pledge-title" id="pledge-heading">The 22 Tango Learning Pledge</h2>
+        <p class="pledge-greeting">Dear future student,</p>
+        <ul class="pledge-promises">
+          <li><strong>We’ll go at your pace.</strong> <span>Nobody here is too late or not talented enough.</span></li>
+          <li><strong>We’ll see the person first.</strong> <span>You’re not a product to be shaped.</span></li>
+          <li><strong>We’ll keep the room calm.</strong> <span>No recital pressure, just a quiet studio.</span></li>
+        </ul>
+        <svg class="pledge-signature" viewBox="0 0 460 170" role="img" aria-label="Signed, 22 Tango">
+          <path pathLength="1" d="M16 58C22 28 62 18 66 46C69 72 34 100 14 122C30 110 46 126 74 115" />
+          <path pathLength="1" d="M88 54C96 26 132 18 135 45C137 72 104 98 84 121C100 109 118 126 148 112" />
+          <path pathLength="1" d="M236 34C233 62 226 94 214 124" />
+          <path pathLength="1" d="M176 44C208 32 252 34 292 22" />
+          <path pathLength="1" d="M274 86C256 74 238 92 242 108C246 124 268 112 275 87C272 104 272 118 283 116C292 112 295 98 299 87C299 98 297 108 295 118C301 98 313 82 322 87C331 93 320 116 332 116C338 115 341 111 343 106" />
+          <path pathLength="1" d="M371 87C353 76 338 93 342 108C346 122 365 111 372 87C372 112 370 146 353 156C337 164 329 147 347 135C363 125 382 118 393 105C394 92 409 80 419 88C431 98 419 121 405 116C391 111 397 90 412 88C424 90 436 91 450 82" />
+        </svg>
       </div>
     </div>
   </section>
@@ -1134,6 +1106,17 @@
           banner.remove();
         });
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var sig = document.querySelector('.pledge-signature');
+      if (!sig || !('IntersectionObserver' in window)) return;
+      sig.classList.add('is-waiting');
+      new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return;
+        o.disconnect(); sig.classList.remove('is-waiting'); sig.classList.add('is-signing');
+      }, { threshold: 0.6 }).observe(sig);
     })();
   </script>
 </body>
