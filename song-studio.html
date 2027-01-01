@@ -35,7 +35,7 @@
           <a href="programs.html" id="nav-programs">Programs</a>
           <a href="blog.html" id="nav-blog">Blog</a>
           <a href="faq.html" id="nav-faq">FAQ</a>
-          <a href="#cta-band" class="btn btn-nav btn-nav-mobile" style="display: none;">Enroll Now →</a>
+          <a href="#register" class="btn btn-nav btn-nav-mobile" style="display: none;">Enroll Now →</a>
         </div>
         <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span>
@@ -255,6 +255,11 @@
         const isOpen = navInner.classList.toggle('nav-active');
         toggleBtn.setAttribute('aria-expanded', isOpen);
       });
+      // Close the menu when a link is tapped, so links within the page are visible
+      navInner.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+        navInner.classList.remove('nav-active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }));
     }
 
     // Local file protocol fallback

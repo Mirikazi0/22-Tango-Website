@@ -328,6 +328,11 @@
         const isOpen = navInner.classList.toggle('nav-active');
         toggleBtn.setAttribute('aria-expanded', isOpen);
       });
+      // Close the menu when a link is tapped, so links within the page are visible
+      navInner.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+        navInner.classList.remove('nav-active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }));
     }
 
     // Local file protocol fallback

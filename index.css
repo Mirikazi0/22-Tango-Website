@@ -1215,7 +1215,7 @@ img { display: block; max-width: 100%; }
 #cta-band::before { content: ''; position: absolute; top: -100px; left: -100px; width: 350px; height: 350px; border-radius: 50%; background: var(--orange); opacity: 0.18; }
 #cta-band::after { content: ''; position: absolute; bottom: -80px; right: -80px; width: 280px; height: 280px; border-radius: 50%; background: var(--pink); opacity: 0.15; }
 .cta-band-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 32px; position: relative; z-index: 1; }
-.cta-band-headline { font-family: var(--font-headline); font-size: clamp(52px, 7vw, 88px); font-weight: 800; line-height: 0.92; text-transform: uppercase; color: var(--ink); margin-bottom: 64px; max-width: 880px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+.cta-band-headline { font-family: var(--font-headline); font-size: max(min(11.5vw, 52px), min(7vw, 88px)); font-weight: 800; line-height: 0.92; text-transform: uppercase; color: var(--ink); margin-bottom: 64px; max-width: 880px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
 .cta-band-actions { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; z-index: 1; }
 .cta-band-sub { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); opacity: 0.7; transition: opacity 0.2s; }
 .cta-band-sub:hover { opacity: 1; }
@@ -1317,6 +1317,7 @@ img { display: block; max-width: 100%; }
   }
   .nav-links .btn-nav-mobile {
     display: block !important;
+    color: var(--ink);
     text-align: center;
     margin-top: 10px;
     padding: 14px 20px;
@@ -2103,6 +2104,17 @@ img { display: block; max-width: 100%; }
   color: rgba(255,244,230,0.65);
   letter-spacing: 0.06em;
 }
+.prog-form-policies {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255,244,230,0.85);
+  margin-top: 10px;
+}
+.prog-form-policies a {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .prog-back-link {
   display: inline-flex;
   align-items: center;
@@ -2128,6 +2140,9 @@ img { display: block; max-width: 100%; }
   .prog-form { grid-template-columns: 1fr; }
   .prog-form-group.full-width { grid-column: 1; }
   .prog-form-submit { grid-column: 1; }
+}
+@media (max-width: 480px) {
+  .prog-form-submit .btn-primary { padding: 16px 20px; font-size: 13px; white-space: normal; text-align: center; }
 }
 
 /* ─── BATCH HISTORY SECTION ─────────────────────────────────── */

@@ -197,10 +197,8 @@
 
   <script>
     document.querySelector('.mobile-nav-toggle')?.addEventListener('click', function() {
-      const navLinks = document.querySelector('.nav-links');
-      const expanded = this.getAttribute('aria-expanded') === 'true' || false;
-      this.setAttribute('aria-expanded', !expanded);
-      navLinks.classList.toggle('active');
+      const isOpen = document.querySelector('.nav-inner').classList.toggle('nav-active');
+      this.setAttribute('aria-expanded', isOpen);
     });
   </script>
 </body>

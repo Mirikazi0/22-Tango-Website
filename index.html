@@ -32,7 +32,7 @@
 <body>
 
   <!-- SKIP TO MAIN CONTENT LINK FOR ACCESSIBILITY -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#hero" class="skip-link">Skip to main content</a>
 
   <!-- ① HEADER -->
   <header id="header" role="banner">
@@ -941,7 +941,8 @@
       const match = mdText.match(/^---([\s\S]*?)---/);
       if (!match) return null;
       const data = {};
-      match[1].split('\n').forEach(line => {
+      // Long values wrap onto indented lines, so join those first
+      match[1].replace(/\r?\n[ \t]+(?=\S)/g, ' ').split('\n').forEach(line => {
         const parts = line.split(':');
         if (parts.length >= 2) {
           data[parts[0].trim()] = parts.slice(1).join(':').trim().replace(/^["']|["']$/g, '');
@@ -959,7 +960,7 @@
         if (!res.ok) throw new Error();
 
         const files = await res.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md')).slice(0, 3);
+        const mdFiles = files.filter(f => f.name.endsWith('.md')).slice(-3);
 
         if (mdFiles.length === 0) {
           renderLandingPosts(mockLandingPosts);
@@ -1065,6 +1066,11 @@
         const isOpen = navInner.classList.toggle('nav-active');
         toggleBtn.setAttribute('aria-expanded', isOpen);
       });
+      // Close the menu when a link is tapped, so links within the page are visible
+      navInner.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+        navInner.classList.remove('nav-active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }));
     }
 
     // Local file protocol fallback

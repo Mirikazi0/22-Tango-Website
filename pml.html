@@ -35,7 +35,7 @@
           <a href="programs.html" id="nav-programs">Programs</a>
           <a href="blog.html" id="nav-blog">Blog</a>
           <a href="faq.html" id="nav-faq">FAQ</a>
-          <a href="#cta-band" class="btn btn-nav btn-nav-mobile" style="display: none;">Enroll Now →</a>
+          <a href="#register" class="btn btn-nav btn-nav-mobile" style="display: none;">Enroll Now →</a>
         </div>
         <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span>
@@ -150,76 +150,11 @@
         <a href="programs.html" class="prog-back-link">← Back to Programs</a>
         <p class="prog-form-label">Registration</p>
         <h2 class="prog-form-heading">Secure Your<br />Spot.</h2>
-        <p class="prog-form-sub">Fill out the form below and we'll reach out within 24–48 hours to schedule your intake session and confirm your instrument.</p>
-        <form class="prog-form" id="pml-form" action="#" method="POST">
-          <div class="prog-form-group">
-            <label for="pml-name">Full Name</label>
-            <input type="text" id="pml-name" name="full_name" placeholder="Your full name" required />
-          </div>
-          <div class="prog-form-group">
-            <label for="pml-email">Email Address</label>
-            <input type="email" id="pml-email" name="email" placeholder="you@example.com" required />
-          </div>
-          <div class="prog-form-group">
-            <label for="pml-phone">Contact Number</label>
-            <input type="tel" id="pml-phone" name="phone" placeholder="+63 912 345 6789" />
-          </div>
-          <div class="prog-form-group">
-            <label for="pml-age">Age Bracket</label>
-            <select id="pml-age" name="age_bracket">
-              <option value="" disabled selected>Select age range</option>
-              <option value="under-18">Under 18</option>
-              <option value="18-24">18–24</option>
-              <option value="25-34">25–34</option>
-              <option value="35+">35+</option>
-            </select>
-          </div>
-          <div class="prog-form-group">
-            <label for="pml-instrument">Instrument of Interest</label>
-            <select id="pml-instrument" name="instrument">
-              <option value="" disabled selected>Select instrument</option>
-              <option value="voice">Voice</option>
-              <option value="guitar">Guitar</option>
-              <option value="drums">Drums</option>
-              <option value="violin">Violin</option>
-              <option value="bass">Bass</option>
-              <option value="piano">Piano (Coming Soon)</option>
-            </select>
-          </div>
-          <div class="prog-form-group">
-            <label for="pml-experience">Experience Level</label>
-            <select id="pml-experience" name="experience">
-              <option value="" disabled selected>Select your level</option>
-              <option value="beginner">Complete Beginner</option>
-              <option value="some">Some Experience</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
-            </select>
-          </div>
-          <div class="prog-form-group">
-            <label for="pml-source">How did you hear about us?</label>
-            <select id="pml-source" name="source">
-              <option value="" disabled selected>Select one</option>
-              <option value="instagram">Instagram</option>
-              <option value="facebook">Facebook</option>
-              <option value="friend">A Friend</option>
-              <option value="google">Google</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          <div class="prog-form-group full-width">
-            <label for="pml-notes">Tell us about your musical goals <span style="opacity:.4;">(Optional)</span></label>
-            <textarea id="pml-notes" name="notes" placeholder="What do you want to be able to do by the end of 10 sessions? Any songs, artists, or skills you have in mind?"></textarea>
-          </div>
-          <div class="form-consent-group full-width">
-            <input type="checkbox" id="pml-consent" name="privacy_consent" required />
-            <label for="pml-consent">I agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a>, <a href="terms.html" target="_blank">Terms &amp; Conditions</a>, and <a href="refund-policy.html" target="_blank">Refund Policy</a>.</label>
-          </div>
-          <div class="prog-form-submit">
-            <button type="submit" class="btn btn-primary">Send My Registration →</button>
-            <span class="prog-form-fine-print">We'll reach out within 24–48 hours to schedule your intake and confirm your slot.</span>
-          </div>
-        </form>
+        <p class="prog-form-sub">Message us on Facebook with your name, the instrument you'd like to learn and your experience level. We'll reach out within 24&#8288;–&#8288;48 hours to schedule your intake session.</p>
+        <div class="prog-form-submit">
+          <a href="https://www.facebook.com/22TangoMusicGroup" target="_blank" rel="noopener" class="btn btn-primary">Message Us on Facebook →</a>
+          <p class="prog-form-policies">Before you register, please read our <a href="privacy-policy.html">Privacy Policy</a>, <a href="terms.html">Terms &amp; Conditions</a> and <a href="refund-policy.html">Refund Policy</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -253,6 +188,11 @@
         const isOpen = navInner.classList.toggle('nav-active');
         toggleBtn.setAttribute('aria-expanded', isOpen);
       });
+      // Close the menu when a link is tapped, so links within the page are visible
+      navInner.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+        navInner.classList.remove('nav-active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }));
     }
 
     // Local file protocol fallback
