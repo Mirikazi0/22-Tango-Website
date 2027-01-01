@@ -1936,68 +1936,6 @@ img { display: block; max-width: 100%; }
   color: rgba(255,244,230,0.92);
 }
 
-/* ── What's Covered ───────────────────────────────────────────── */
-.prog-covered {
-  padding: 96px 0;
-  background: var(--offwhite);
-  border-top: 3px solid var(--ink);
-  border-bottom: 3px solid var(--ink);
-}
-.prog-covered-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--orange);
-  margin-bottom: 16px;
-}
-.prog-covered-heading {
-  font-family: var(--font-headline);
-  font-size: clamp(28px, 3.5vw, 44px);
-  font-weight: 900;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 56px;
-  line-height: 1.1;
-}
-.prog-covered-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 3px solid var(--ink);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 6px 6px 0 var(--ink);
-}
-.prog-covered-item {
-  padding: 28px 32px;
-  background: var(--bg);
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-}
-.prog-covered-item:nth-child(even) { border-right: none; }
-.prog-covered-item:nth-last-child(-n+2) { border-bottom: none; }
-.prog-covered-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--orange);
-  margin-bottom: 10px;
-}
-.prog-covered-title {
-  font-family: var(--font-headline);
-  font-size: 15px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-.prog-covered-desc {
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--ink);
-}
-
 /* ── Registration Form ────────────────────────────────────────── */
 .prog-form-section {
   padding: 100px 0;
@@ -2133,10 +2071,6 @@ img { display: block; max-width: 100%; }
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .prog-overview-grid { grid-template-columns: 1fr; gap: 40px; }
-  .prog-covered-grid { grid-template-columns: 1fr; }
-  .prog-covered-item { border-right: none !important; }
-  .prog-covered-item:nth-last-child(-n+2) { border-bottom: 2px solid var(--ink); }
-  .prog-covered-item:last-child { border-bottom: none; }
   .prog-form { grid-template-columns: 1fr; }
   .prog-form-group.full-width { grid-column: 1; }
   .prog-form-submit { grid-column: 1; }
@@ -2569,3 +2503,63 @@ a.prog-batch-img:focus-visible {
   }
 }
 
+/* ─── WHAT'S COVERED (one drawing per program) ───────────────── */
+.covered { background: var(--covered-bg, var(--page-accent)); color: var(--ink); padding: 60px 0 56px; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); overflow: hidden; }
+.covered-kicker { font-size: 16px; font-weight: 600; text-align: center; margin: 0 0 10px; }
+.covered-heading { font-family: var(--font-headline); font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-align: center; text-wrap: balance; margin: 0 auto 28px; max-width: 1040px; }
+.covered-stage { position: relative; max-width: 1040px; margin: 0 auto; }
+.covered-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.covered-notes { list-style: none; margin: 0; padding: 0; counter-reset: note; }
+.covered-notes li { position: absolute; width: 23.5%; top: var(--y); }
+.covered-notes .is-left { left: 0; text-align: right; }
+.covered-notes .is-right { right: 0; }
+.covered-notes h3 { font-family: var(--font-headline); font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 6px; text-wrap: balance; }
+.covered-notes p { font-size: 16px; line-height: 1.45; margin: 0; text-wrap: balance; }
+.covered-notes .is-finish h3 { font-size: 24px; line-height: 1.15; }
+.covered-lead { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.covered-lead.on-dark { stroke: #FFF8EE; }
+.covered-key { display: none; }
+.covered-key circle { fill: var(--ink); stroke: #fff; stroke-width: 2.5; }
+.covered-key.on-dark circle { fill: #fff; stroke: var(--ink); }
+.covered-key text { fill: #fff; font: 700 17px var(--font-body); text-anchor: middle; }
+.covered-key.on-dark text { fill: var(--ink); }
+.covered .pen { fill: none; stroke: var(--orange); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.covered .typed { font: 500 20px var(--font-mono); fill: var(--ink); }
+.covered .typed-tag { font: 700 17px var(--font-headline); fill: var(--ink); }
+
+@media (max-width: 1000px) {
+  .covered { padding: 52px 0 48px; }
+  .covered-heading { margin-bottom: 24px; }
+  .covered-drawing { max-width: 520px; margin: 0 auto 28px; }
+  /* Zoom in on the drawing itself: the middle 480 of 1120 units */
+  .covered-stage svg { width: 233.334%; margin-left: -66.667%; }
+  .covered-lead { display: none; }
+  .covered-key { display: block; }
+  .covered-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; max-width: 640px; margin: 0 auto; }
+  .covered-notes li, .covered-notes .is-left, .covered-notes .is-right { position: relative; width: auto; top: auto; left: auto; right: auto; text-align: left; padding-left: 38px; counter-increment: note; }
+  .covered-notes li::before { content: counter(note); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/26px var(--font-body); text-align: center; }
+  .covered-notes .is-finish h3 { font-size: 20px; }
+}
+@media (max-width: 560px) {
+  .covered-notes { grid-template-columns: 1fr; gap: 18px; }
+  .covered-notes h3 { margin-bottom: 2px; }
+}
+
+/* One moment of movement, the first time the drawing is seen.
+   --i sets the order, --t the length, --dx/--dy where a part slides in from. */
+@media (prefers-reduced-motion: no-preference) {
+  .covered.is-waiting .pen, .covered.is-playing .pen { stroke-dasharray: 1; }
+  .covered.is-waiting .pen { stroke-dashoffset: 1; opacity: 0; }
+  .covered.is-waiting .m-fade, .covered.is-waiting .m-pop { opacity: 0; }
+  .covered.is-waiting .m-slide { transform: translate(var(--dx, 0), var(--dy, 0)); opacity: var(--o, 1); }
+  .covered.is-playing :is(.pen, .m-slide, .m-fade, .m-pop, .m-spin) { animation: covered-draw var(--t, 0.35s) ease-in-out calc(var(--i, 0) * 0.22s) both; }
+  .covered.is-playing .m-slide { animation-name: covered-slide; animation-timing-function: cubic-bezier(.3,0,.15,1); }
+  .covered.is-playing .m-fade { animation-name: covered-fade; }
+  .covered.is-playing .m-pop { animation-name: covered-pop; transform-box: fill-box; transform-origin: center; }
+  .covered.is-playing .m-spin { animation-name: covered-spin; animation-timing-function: cubic-bezier(.2,.5,.2,1); transform-box: fill-box; transform-origin: center; }
+}
+@keyframes covered-draw { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes covered-slide { from { transform: translate(var(--dx, 0), var(--dy, 0)); opacity: var(--o, 1); } to { transform: none; opacity: 1; } }
+@keyframes covered-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes covered-pop { from { opacity: 0; transform: scale(1.7); } to { opacity: 1; transform: none; } }
+@keyframes covered-spin { from { transform: rotate(-400deg); } to { transform: none; } }
