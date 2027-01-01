@@ -4,13 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog Post | 22 Tango</title>
+  <meta name="description" content="A note on process, craft and creative practice from 22 Tango Creative School." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Blog Post | 22 Tango" />
-  <meta property="og:image" content="heroimage-try.jpg" />
+  <meta property="og:image" content="https://www.22tangocreativeschool.com/assets/web/share.jpg" />
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:title" content="Blog Post | 22 Tango" />
-  <meta property="twitter:image" content="heroimage-try.jpg" />
+  <meta property="twitter:image" content="https://www.22tangocreativeschool.com/assets/web/share.jpg" />
   <!-- Google Fonts: Unbounded (Headings), Inter (Body), IBM Plex Mono (Dates/Metadata) -->
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -291,7 +293,7 @@
     <div class="footer-bottom">
       <div class="container">
         <div class="footer-bottom-inner">
-          <span class="footer-copy">© 2026 22 Tango Creative School. All Rights Reserved.</span>
+          <span class="footer-copy">© 2027 22 Tango Creative School. All Rights Reserved.</span>
           <div class="footer-legal">
             <a href="privacy-policy.html">Privacy Policy</a>
             <a href="terms.html">Terms &amp; Conditions</a>
@@ -305,59 +307,8 @@
 
   <!-- DYNAMIC POST LOADER JS -->
   <script src="assets/web/fast-images.js"></script>
+  <script src="assets/web/blog-files.js"></script>
   <script>
-    // Configuration
-    const mockPosts = [
-      {
-        title: "Stepping away from the grid",
-        date: "2026-07-02",
-        category: "Creative Process",
-        color: "yellow",
-        excerpt: "Why strict metric timing and quantizing can kill the natural groove of your drum tracks. How to play loose and keep human micro-timing intact.",
-        body: "### The Myth of Perfect Timing\n\nWe have been conditioned to believe that music is perfect when it is aligned. We align our grids, we stretch our waveforms, we quantize our MIDI notes until every drum transient hits precisely on the line. But when we do that, we often edit out the very thing that makes the groove work: **tension and release**.\n\n### The Pocket Lives in the Imperfection\n\nA great groove isn't about hitting the exact mathematical coordinate of a beat. It's about how a drummer leans slightly behind the snare beat to create a lazy, laidback feel, or pushes just a fraction ahead on a fill to build energy. When you quantize to 100%, you lose that push and pull. You lose the human signature.\n\n> \"Breathing room in a grid is what turns a sequence into a performance.\"\n\n### Practical Exercises to Try\n\n1. **Quantize to 80% instead of 100%:** Keep the structure, but leave the human micro-timings alone.\n2. **Shift your snare back manually:** Try nudging your snare track back by 5 to 15 milliseconds. You'll instantly feel the track turn into a deep pocket.\n3. **Record without a click:** Lay down your chord progressions or scratch tracks completely click-free first, then let the tempo map float naturally."
-      },
-      {
-        title: "The one mic rule",
-        date: "2026-06-28",
-        category: "Studio Technique",
-        color: "orange",
-        excerpt: "Limitation breeds magic. How recording an entire acoustic group setup using a single condenser microphone shifts how you mix live balances.",
-        body: "### Forced Collaboration\n\nWhen you record a band with fifteen microphones, you defer all decisions to the mix stage. You fix levels, panning, tone, and performance alignment after the musicians have already gone home. But when you place one microphone in the center of the room, you are forced to mix the band **in the physical room**.\n\n### How to Balance the Room\n\nIf the acoustic guitar is too quiet, they must move closer to the mic. If the drummer is too loud, they must play quieter or move back. This forces musicians to listen to one another and play as a cohesive unit. The mixing balance happens at the source.\n\n> \"The microphone doesn't lie. It captures the energy of the room, rather than isolated signals of individual instruments.\"\n\n### Setting Up Your Room\n\nPlace a single high-quality large-diaphragm condenser microphone in omnidirectional mode in the middle of your space. Have the group form a circle around it. Record a test run, listen to the balance, adjust positions, and press record again. The result is a natural, unified stereo field that is impossible to replicate with multi-track panning plugins."
-      },
-      {
-        title: "Finding your voice early",
-        date: "2026-06-15",
-        category: "Mentorship",
-        color: "mint",
-        excerpt: "Advice on moving away from chasing commercial trends, and leaning into your unique flaws to develop a signature songwriting voice.",
-        body: "### Imitation vs. Emulation\n\nWhen we start out, we copy our heroes. We write their chord progressions, try to emulate their vocal runs, and mirror their production styles. This is a healthy phase of learning, but staying in it too long prevents you from finding your own unique perspective.\n\n### Flaws Define Your Sound\n\nThe vocal crack, the strange vibrato, the lyrics that feel too personal or raw, these are often the very qualities that define your signature sound. If you try to polish them away to make them sound like everything else on the radio, you become a replica rather than an original.\n\n> \"Your uniqueness is not in how perfectly you can replicate the standard, but in how beautifully you navigate your deviations from it.\"\n\n### Actionable Creative Prompts\n\n- **Write a song in 20 minutes:** Don't edit as you write. Let the raw first thoughts land on the page.\n- **Sing without feedback:** Turn down your headphone monitor and sing raw. Let your natural voice shape itself without micro-correcting.\n- **Write about something ugly:** Stop writing about clean romance or abstract ideas. Write about a specific, messy, real-world argument or detail."
-      },
-      {
-        title: "Analog warm harmonics",
-        date: "2026-06-02",
-        category: "Studio Technique",
-        color: "white",
-        excerpt: "Getting the sound out of the box. Practical steps for running digital instruments through analog hardware preamps to saturate transient spikes.",
-        body: "### The Digital Edge\n\nDigital audio is incredibly precise. It is clean, silent, and virtually infinite in dynamic range. But it is also sterile. When digital signals clip, they produce harsh digital distortion. In contrast, analog circuits saturate gracefully, adding rich harmonic overtones that make audio feel thick, cohesive, and warm.\n\n### Practical Saturation Steps\n\nYou don't need a million-dollar mixing board to get analog warmth. By running your digital synthesizer tracks or vocal stems out of your audio interface, through a physical preamp or tube compressor, and recording them back in, you can round out the harsh digital transients naturally.\n\n> \"Analog hardware rounds off the hard edges, gluing the transients into a single warm texture.\""
-      },
-      {
-        title: "Perfect is the blocker",
-        date: "2026-05-24",
-        category: "Creative Process",
-        color: "orange",
-        excerpt: "Why finishing five imperfect draft songs is infinitely more valuable to your craft growth than spending six months tweaking a single chorus loop.",
-        body: "### The Trap of Infinite Tweaking\n\nWe've all been there: a 4-bar loop that sounds incredible, and three weeks spent adjusting the snare decay and the compressor settings instead of writing the verse. This isn't producing; it's hiding. It's using technical perfectionism as a shield to avoid the vulnerability of finishing a full song.\n\n### The 80% Rule\n\nGet your songs to 80% done, wrap them up, and write the next one. The speed of finishing projects builds creative momentum. By writing five complete, simple, imperfect songs, you gain experience in structure, melody transitions, and lyric mapping. You learn how to tell a complete story.\n\n> \"Quantity leads to quality. Finish the work, put it away, and start the next piece.\""
-      },
-      {
-        title: "Listening as an instrument",
-        date: "2026-05-10",
-        category: "Mentorship",
-        color: "yellow",
-        excerpt: "Active feedback workshop secrets. How learning to analyze someone else's work objectively makes you a better self-editor in the studio.",
-        body: "### The Art of Deep Listening\n\nWe spend years learning to play instruments, sing, or navigate DAWs. But we rarely practice the art of listening. Active listening is the ability to decouple your emotional reaction to a song from a clinical analysis of its parts.\n\n### How to Practice Analytical Listening\n\nNext time you listen to a track, pick one instrument and follow it from the start to the end. Note when it enters, when it drops out, how it interacts with the vocal, and where it sits in the stereo field. By understanding how arrangements are balanced mechanically, you can make better choices in your own productions."
-      }
-    ];
-
     // YAML parser fallback
     function parseMarkdown(text) {
       const match = text.match(/^---([\s\S]*?)---/);
@@ -436,33 +387,22 @@
       let matchedPost = null;
 
       try {
-        const response = await fetch('https://api.github.com/repos/Mirikazi0/22-Tango-Website/contents/content/blog');
-        if (response.ok) {
-          const files = await response.json();
-          const mdFiles = files.filter(f => f.name.endsWith('.md'));
-          
-          for (let file of mdFiles) {
-            const fileRes = await fetch(file.download_url);
-            const text = await fileRes.text();
-            const parsed = parseMarkdown(text);
-            if (parsed && parsed.title === postTitleParam) {
-              matchedPost = {
-                title: parsed.title,
-                date: parsed.date || '2026-07-01',
-                image: parsed.image || '',
-                body: text.replace(/^---[\s\S]*?---/, '')
-              };
-              break;
-            }
+        for (const text of await getBlogFiles()) {
+          const parsed = parseMarkdown(text);
+          if (parsed && parsed.title === postTitleParam) {
+            matchedPost = {
+              title: parsed.title,
+              date: parsed.date || '2026-07-01',
+              image: parsed.image || '',
+              body: text.replace(/^---[\s\S]*?---/, '')
+            };
+            break;
           }
         }
       } catch (err) {
-        console.warn("Failed fetching from GitHub API, looking in mock posts", err);
-      }
-
-      // Check mock posts fallback
-      if (!matchedPost) {
-        matchedPost = mockPosts.find(p => p.title === postTitleParam);
+        console.warn("Could not load the blog posts:", err);
+        showError("We couldn’t load this note right now. Please refresh the page to try again.", "Note Not Loaded");
+        return;
       }
 
       if (matchedPost) {
@@ -492,8 +432,8 @@
       }
     }
 
-    function showError(msg) {
-      document.getElementById('post-title').textContent = "Post Not Found";
+    function showError(msg, title = "Post Not Found") {
+      document.getElementById('post-title').textContent = title;
       document.getElementById('post-content-area').innerHTML = `
         <div class="post-error">
           <p>${msg}</p>
