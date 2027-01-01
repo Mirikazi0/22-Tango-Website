@@ -789,27 +789,45 @@ img { display: block; max-width: 100%; }
 .pml-card-main:hover { transform: translate(-4px,-4px); box-shadow: 10px 10px 0px var(--ink), inset 0 1px 0 rgba(255,255,255,0.55), inset 1px 0 0 rgba(255,255,255,0.3); filter: brightness(1.05); }
 .pml-card-main .card-name { font-size: 26px; }
 
-/* ─── PLEDGE (signed letter) ─────────────────────────────────── */
-#pledge { background: var(--bg); color: var(--ink); padding: 88px 0 80px; }
-.pledge-letter { max-width: 920px; margin: 0 auto; }
-.pledge-title { font-family: var(--font-headline); font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; margin: 0 0 36px; text-wrap: balance; }
-.pledge-greeting { font-family: var(--font-body); font-size: 20px; line-height: 1.5; color: var(--dim); margin: 0 0 28px; }
-.pledge-promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; }
-.pledge-promises li:nth-child(2) { margin-left: 72px; }
-.pledge-promises li:nth-child(3) { margin-left: 144px; }
-.pledge-promises strong { display: block; font-family: var(--font-headline); font-size: clamp(25px, 3.5vw, 44px); font-weight: 400; line-height: 1.15; letter-spacing: -0.035em; text-wrap: balance; }
-.pledge-promises span { display: block; font-family: var(--font-body); font-size: 18px; line-height: 1.5; color: var(--dim); margin-top: 8px; }
-.pledge-signature { display: block; width: 300px; height: auto; margin: 28px 0 0 auto; overflow: visible; fill: none; stroke: var(--orange); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+/* ─── PLEDGE (signed letter on graphing paper) ───────────────── */
+/* --sq is one square. Line heights, gaps and indents are whole squares,
+   and each text's "top" drops its baseline onto a grid line. */
+#pledge {
+  --sq: 20px;
+  --grid-line: rgba(56, 160, 214, 0.26);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--sq) var(--sq);
+  background-position: 50% 0;
+  color: var(--ink);
+  padding: calc(var(--sq) * 4) 0;
+}
+.pledge-letter { max-width: calc(var(--sq) * 47); margin: 0 auto; }
+.pledge-title, .pledge-greeting, .pledge-promises strong, .pledge-promises span { position: relative; top: calc(var(--sq) - 0.37em); line-height: calc(var(--sq) * 2); }
+.pledge-title { font-family: var(--font-headline); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 var(--sq); text-wrap: balance; }
+.pledge-greeting { font-family: var(--font-body); font-size: 20px; color: var(--dim); margin: 0 0 calc(var(--sq) * 2); }
+.pledge-promises { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--sq) * 2); }
+.pledge-promises li:nth-child(2) { margin-left: calc(var(--sq) * 4); }
+.pledge-promises li:nth-child(3) { margin-left: calc(var(--sq) * 8); }
+.pledge-promises strong { display: block; font-family: var(--font-headline); font-size: clamp(32px, 3.5vw, 44px); font-weight: 400; letter-spacing: -0.035em; text-wrap: balance; }
+.pledge-promises span { display: block; font-family: var(--font-body); font-size: 18px; color: var(--dim); }
+.pledge-signature { display: block; width: 300px; height: auto; margin: calc(var(--sq) * 2) 0 0 auto; overflow: visible; fill: none; stroke: var(--orange); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1100px) {
+  #pledge { background-position: 0 0; }
+}
 @media (max-width: 640px) {
-  #pledge { padding: 60px 0 52px; }
-  .pledge-title { font-size: 16px; margin-bottom: 24px; }
-  .pledge-greeting { font-size: 17px; margin-bottom: 22px; }
-  .pledge-promises { gap: 24px; }
-  .pledge-promises li:nth-child(2) { margin-left: 12px; }
-  .pledge-promises li:nth-child(3) { margin-left: 24px; }
+  #pledge { --sq: 24px; padding: calc(var(--sq) * 2) 0; }
+  .pledge-title, .pledge-greeting, .pledge-promises strong, .pledge-promises span { top: calc(var(--sq) / 2 - 0.37em); line-height: var(--sq); }
+  .pledge-title { font-size: 16px; margin-bottom: var(--sq); }
+  .pledge-greeting { font-size: 17px; margin-bottom: var(--sq); }
+  .pledge-promises { gap: var(--sq); }
+  .pledge-promises li:nth-child(2) { margin-left: calc(var(--sq) / 2); }
+  .pledge-promises li:nth-child(3) { margin-left: var(--sq); }
   .pledge-promises strong { font-size: clamp(18px, 5.7vw, 30px); }
-  .pledge-promises span { font-size: 16px; margin-top: 6px; text-wrap: balance; }
-  .pledge-signature { width: 210px; margin-top: 24px; }
+  .pledge-promises span { font-size: 16px; text-wrap: balance; }
+  .pledge-signature { width: 210px; margin-top: var(--sq); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .pledge-signature.is-waiting path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
