@@ -2556,3 +2556,99 @@ a.prog-batch-img:focus-visible {
 @keyframes covered-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes covered-pop { from { opacity: 0; transform: scale(1.7); } to { opacity: 1; transform: none; } }
 @keyframes covered-spin { from { transform: rotate(-400deg); } to { transform: none; } }
+
+/* ── Floating help button (assets/web/help.js) ───────────────── */
+/* Sits under the header (100), so the open phone menu covers it */
+.help { position: fixed; right: 24px; bottom: 24px; z-index: 90; }
+.help-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 22px 0 18px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.help-button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.help-icon-close, .help-button[aria-expanded="true"] .help-icon-chat { display: none; }
+.help-button[aria-expanded="true"] .help-icon-close { display: block; }
+
+.help-panel {
+  position: absolute;
+  right: 0;
+  bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-height: calc(100vh - 184px); /* clear of the header above and the button below */
+  max-height: calc(100dvh - 184px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.help-panel[hidden] { display: none; }
+.help-title { padding: 20px 20px 12px; font-family: var(--font-headline); font-size: 18px; font-weight: 700; line-height: 1.3; }
+.help-questions { padding: 0 20px 16px; }
+.help-questions details { border-bottom: 1px solid rgba(26,18,9,0.15); }
+.help-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.help-questions summary::-webkit-details-marker { display: none; }
+.help-questions summary::after { content: "+"; font-size: 22px; font-weight: 500; line-height: 1; }
+.help-questions details[open] summary::after { content: "\2212"; }
+.help-questions details p { padding: 0 24px 16px 0; font-size: 15px; line-height: 1.6; color: var(--dim); }
+.help-all { display: inline-block; padding: 14px 0 4px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.help-contact { padding: 18px 20px 20px; border-top: 3px solid var(--ink); background: var(--peach); font-size: 15px; line-height: 1.5; }
+.help-message {
+  display: block;
+  margin: 12px 0;
+  padding: 12px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.15s;
+}
+.help-message:hover { background: #ffe033; }
+.help-email { font-size: 14px; color: var(--dim); }
+.help-email a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Room under the last footer line, so the button never covers a link */
+.has-help .footer-bottom { padding-bottom: 104px; }
+
+@media (max-width: 640px) {
+  .help { right: 16px; bottom: 16px; }
+  .help-button { width: 56px; padding: 0; justify-content: center; }
+  .help-button-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .help-panel { width: min(360px, calc(100vw - 32px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .help-panel { animation: help-open 0.16s ease-out; }
+}
+@keyframes help-open { from { opacity: 0; transform: translateY(8px); } }
+/* On a first visit the home page's cookie notice covers this corner on narrow screens. Wait until it is answered. */
+@media (max-width: 1000px) { body:has(.cookie-banner) .help { display: none; } }
+@media print { .help { display: none; } }
