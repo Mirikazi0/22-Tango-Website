@@ -2557,6 +2557,87 @@ a.prog-batch-img:focus-visible {
 @keyframes covered-pop { from { opacity: 0; transform: scale(1.7); } to { opacity: 1; transform: none; } }
 @keyframes covered-spin { from { transform: rotate(-400deg); } to { transform: none; } }
 
+/* ─── SHORTER PROGRAM PAGE (body.prog-compact) ───────────────── */
+.prog-compact .prog-hero { padding: 64px 0 48px; }
+.prog-compact .prog-hero-logo { margin-bottom: 16px; }
+.prog-compact .prog-hero-tagline { margin-bottom: 14px; }
+.prog-hero-next { margin: 14px 0 18px; font-size: 16px; font-weight: 500; color: var(--offwhite); }
+.prog-compact .prog-overview { padding: 56px 0; }
+.prog-compact .prog-overview-grid { align-items: center; }
+.prog-compact .prog-overview-heading { font-size: clamp(25px, 2.4vw, 30px); margin-bottom: 18px; }
+.prog-compact .prog-overview-body { font-size: 18px; line-height: 1.6; margin-bottom: 0; }
+.prog-compact .prog-info-card-header { padding: 16px 28px; }
+.prog-compact .prog-info-row { padding: 10px 28px; }
+.prog-compact .prog-info-outcome { padding: 14px 28px 18px; }
+/* What's Covered: the drawing on the left, the heading and topics beside it.
+   At every width this uses the close-up of the drawing, with numbers matching the list. */
+.prog-compact .covered { padding: 40px 0; }
+.prog-compact .covered .container { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 56px; }
+.prog-compact .covered-kicker { grid-area: 2 / 2; margin: 0 0 8px; text-align: left; }
+.prog-compact .covered-heading { grid-area: 3 / 2; margin: 0 0 24px; font-size: clamp(25px, 3vw, 38px); text-align: left; }
+.prog-compact .covered-stage { display: contents; }
+.prog-compact .covered-drawing { grid-area: 1 / 1 / -1 / 2; align-self: center; width: 100%; margin: 0; }
+.prog-compact .covered-drawing svg { width: 233.334%; margin-left: -66.667%; }
+.prog-compact .covered-lead { display: none; }
+.prog-compact .covered-key { display: block; }
+.prog-compact .covered-key circle { r: 19px; }
+.prog-compact .covered-key text { font-size: 22px; }
+.prog-compact .covered-notes { grid-area: 4 / 2; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; max-width: none; margin: 0; }
+.prog-compact .covered-notes li { position: relative; inset: auto; width: auto; padding-left: 38px; text-align: left; counter-increment: note; }
+.prog-compact .covered-notes li::before { content: counter(note); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/26px var(--font-body); text-align: center; }
+.prog-compact .covered-notes h3, .prog-compact .covered-notes .is-finish h3 { margin: 2px 0 4px; font-size: 17px; line-height: 1.25; }
+/* Who teaches: under the About text, beside the details card */
+.educator { display: flex; max-width: 440px; margin-top: 24px; background: #fff; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.educator-photo { flex-shrink: 0; width: 150px; height: auto; aspect-ratio: 640 / 738; object-fit: cover; }
+.educator-info { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 16px 20px; border-left: 3px solid var(--ink); }
+.educator-label { margin-bottom: 8px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--dim); }
+.educator-name { font-family: var(--font-headline); font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 6px; text-wrap: balance; }
+.educator-role { font-size: 16px; line-height: 1.45; text-wrap: balance; }
+/* Two or three people: smaller photos, one above the other */
+.educators { margin-top: 24px; }
+.educators ul { display: grid; gap: 12px; list-style: none; }
+.educators .educator { margin-top: 0; }
+.educators .educator-photo { width: 112px; }
+.educators .educator-info { padding: 10px 18px; }
+.educators .educator-name { font-size: 18px; margin-bottom: 4px; }
+/* Small photos are cropped closer to the face: trimmed, then enlarged 1.4 times to fill the same space */
+.educators.is-three .educator-photo { width: 88px; clip-path: inset(10% 14.28% 18.57%); transform: scale(1.4); transform-origin: 50% 35%; }
+.educators.is-three .educator-name { font-size: 17px; }
+.educators.is-three .educator-role { font-size: 15px; }
+.prog-compact :is(.prog-batch-section, .prog-form-section) { padding: 36px 0 64px; scroll-margin-top: 64px; }
+.prog-compact .prog-batch-header { margin-bottom: 20px; }
+.prog-compact .prog-back-link { margin-bottom: 20px; }
+.prog-compact :is(.prog-batch-label, .prog-form-label) { margin-bottom: 8px; }
+.prog-compact :is(.prog-batch-heading, .prog-form-heading) { margin-bottom: 8px; font-size: clamp(28px, 3.4vw, 42px); }
+.prog-compact .prog-form-sub { margin-bottom: 20px; }
+.prog-sticky-cta { display: none; }
+
+@media (max-width: 900px) {
+  .prog-compact .prog-overview-grid { gap: 28px; }
+  .prog-compact .covered .container { grid-template-columns: 260px minmax(0, 1fr); column-gap: 32px; }
+  .prog-compact .covered-heading { margin-bottom: 18px; }
+  .prog-compact .covered-notes { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 720px) {
+  .prog-compact .prog-overview { padding: 44px 0; }
+}
+/* Where the header's Enroll button is tucked into the phone menu. Sits beside the help button. */
+@media (max-width: 640px) {
+  .prog-sticky-cta:not([hidden]) { position: fixed; left: 16px; right: 88px; bottom: 16px; z-index: 80; display: flex; justify-content: center; height: 56px; padding: 0 12px; }
+}
+@media (max-width: 640px) {
+  /* Stacked. The drawing tells the story; the list only names each part. */
+  .prog-compact .covered { padding: 36px 0 32px; }
+  .prog-compact .covered .container { display: block; }
+  .prog-compact .covered-kicker, .prog-compact .covered-heading { text-align: center; }
+  .prog-compact .covered-heading { margin-bottom: 16px; }
+  .prog-compact .covered-drawing { max-width: 250px; margin: 0 auto 20px; }
+  .prog-compact .covered-notes { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .prog-compact .covered-notes li { padding-left: 34px; }
+  .prog-compact .covered-notes h3, .prog-compact .covered-notes .is-finish h3 { font-size: 14px; line-height: 1.3; margin: 2px 0 0; }
+  .prog-compact .covered-notes p { display: none; }
+}
+
 /* ── Floating help button (assets/web/help.js) ───────────────── */
 /* Sits under the header (100), so the open phone menu covers it */
 .help { position: fixed; right: 24px; bottom: 24px; z-index: 90; }

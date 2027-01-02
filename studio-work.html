@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
-<body style="--page-accent:#FF8C69;--page-accent-lt:rgba(255,140,105,0.12);--page-accent-text:#1A1209;">
+<body class="prog-compact" style="--page-accent:#FF8C69;--page-accent-lt:rgba(255,140,105,0.12);--page-accent-text:#1A1209;">
 
   <!-- HEADER -->
   <header id="header" role="banner">
@@ -56,7 +56,9 @@
     <div class="container">
       <h1 class="prog-hero-title"><img src="Studio Work logo.svg" alt="StudioWork" class="prog-hero-logo" /></h1>
       <p class="prog-hero-tagline">A Music Production Program</p>
-      <span class="prog-hero-badge">4 Days · Group</span>
+      <span class="prog-hero-badge">4 Days · Group · ₱5,000</span>
+      <p class="prog-hero-next">Next batch starts <span data-next-batch>April 17, 2027</span></p>
+      <a href="#register" class="btn btn-primary prog-hero-cta">Choose Your Batch</a>
     </div>
   </section>
 
@@ -67,9 +69,15 @@
         <div>
           <p class="prog-overview-label">About This Program</p>
           <h2 class="prog-overview-heading">From Concept<br />To Finished Track.</h2>
-          <p class="prog-overview-body">StudioWork is a 4-day production program designed to demystify the full journey of making a record. We focus beyond software and tech. We walk you through every decision a producer makes, from the very first idea to a finished audio product.</p>
-          <p class="prog-overview-body">The curriculum is structured around the three core phases of professional music production: Pre-Production, Production and Post-Production.</p>
-          <p class="prog-overview-body">Whether you're a songwriter wanting to produce your own work or simply curious about what happens inside a real recording session, StudioWork gives you a working map of the entire process.</p>
+          <p class="prog-overview-body">Follow a track from first idea to finished audio, through pre-production, production and post-production. For songwriters and anyone curious about what happens in a recording session.</p>
+          <div class="educator">
+            <img class="educator-photo" src="assets/web/instructor-cattski.webp" alt="Cattski Espina" width="640" height="738" decoding="async" />
+            <div class="educator-info">
+              <p class="educator-label">Meet your educator</p>
+              <h3 class="educator-name">Cattski Espina</h3>
+              <p class="educator-role">Music Production</p>
+            </div>
+          </div>
         </div>
         <div class="prog-info-card">
           <div class="prog-info-card-header">
@@ -84,10 +92,6 @@
             <div class="prog-info-row">
               <span class="prog-info-row-label">Format</span>
               <span class="prog-info-row-value">Group Cohort</span>
-            </div>
-            <div class="prog-info-row">
-              <span class="prog-info-row-label">Category</span>
-              <span class="prog-info-row-value">Group Cohorts &amp; Programs</span>
             </div>
             <div class="prog-info-row">
               <span class="prog-info-row-label">Experience</span>
@@ -152,10 +156,10 @@
         <a href="programs.html" class="prog-back-link">← Back to Programs</a>
         <p class="prog-batch-label">2027 Schedule</p>
         <h2 class="prog-batch-heading">Choose Your Batch.</h2>
-        <p class="prog-batch-sub">Enrollment is open for our 2027 StudioWork runs at Room Eleven Studios, The Annex, Mango Square Mall. Pick a batch below to reserve your seat.</p>
+        <p class="prog-batch-sub">Room Eleven Studios, The Annex, Mango Square Mall</p>
       </div>
       <div class="prog-batch-row">
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-04-17">
           <a href="assets/batches/studio-work-batch-3-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/studio-work-batch-3-2027-thumb.webp" alt="StudioWork Batch 3 poster: 4-day craft-based music production course with Cattski Espina, April 17, 18, 24 &amp; 25, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -167,7 +171,7 @@
             <a href="https://forms.gle/TkQr3wbYGjHJF3Hg7" target="_blank" rel="noopener" class="btn-waitlist">Register Now →</a>
           </div>
         </div>
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-07-24">
           <a href="assets/batches/studio-work-batch-4-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/studio-work-batch-4-2027-thumb.webp" alt="StudioWork Batch 4 poster: 4-day craft-based music production course with Cattski Espina, July 24, 25, 31 &amp; Aug 1, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -179,7 +183,7 @@
             <a href="https://forms.gle/9gJsqmjfTbvd9qcL9" target="_blank" rel="noopener" class="btn-waitlist">Register Now →</a>
           </div>
         </div>
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-11-20">
           <a href="assets/batches/studio-work-batch-5-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/studio-work-batch-5-2027-thumb.webp" alt="StudioWork Batch 5 poster: 4-day craft-based music production course with Cattski Espina, November 20, 21, 27 &amp; 28, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -240,7 +244,11 @@
     </div>
   </footer>
 
+  <!-- Phones only: stays on screen between the banner and the batches -->
+  <a href="#register" class="btn btn-primary prog-sticky-cta" hidden>Choose Your Batch</a>
+
   <script src="assets/web/covered.js"></script>
+  <script src="assets/web/program-page.js"></script>
   <script>
     // Mobile navigation toggle
     const toggleBtn = document.querySelector('.mobile-nav-toggle');

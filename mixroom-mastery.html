@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
-<body>
+<body class="prog-compact">
 
   <!-- HEADER -->
   <header id="header" role="banner">
@@ -55,6 +55,8 @@
       <h1 class="prog-hero-title"><img src="MIXROOM LOGO mastery.svg" alt="Mixroom Mastery" class="prog-hero-logo" /></h1>
       <p class="prog-hero-tagline">Beginner / Advanced / Master Level</p>
       <span class="prog-hero-badge">6 Sessions · 1-on-1</span>
+      <p class="prog-hero-next">Next run to be announced</p>
+      <a href="#register" class="btn btn-primary prog-hero-cta">Get Updates</a>
     </div>
   </section>
 
@@ -65,9 +67,15 @@
         <div>
           <p class="prog-overview-label">About This Program</p>
           <h2 class="prog-overview-heading">Your Track.<br />Your Pace.</h2>
-          <p class="prog-overview-body">Mixroom Mastery is a 6-session, 1-on-1 deep dive into DJing, personalized entirely to where you are right now. Whether you're a complete beginner fresh from the intro class, an intermediate DJ wanting to break through a plateau, or a seasoned performer chasing advanced curation and performance skills, we build your curriculum around you.</p>
-          <p class="prog-overview-body">Each session builds deliberately on the last. This isn't open-ended jamming, it's a structured progression with a clear trajectory, tracked milestones, and a mentor who knows where you're headed before you even sit down.</p>
-          <p class="prog-overview-body">Three tracks are available: Beginner, Advanced, and Master. Your intake session determines your starting point, and you can move between tracks as your skills develop.</p>
+          <p class="prog-overview-body">Six 1-on-1 sessions built around your level, whether you're just starting or already performing. Your intake session decides if you begin on the Beginner, Advanced or Master track.</p>
+          <div class="educator">
+            <img class="educator-photo" src="assets/web/instructor-patrick.webp" alt="Patrick Rizarri" width="640" height="738" decoding="async" />
+            <div class="educator-info">
+              <p class="educator-label">Meet your educator</p>
+              <h3 class="educator-name">Patrick Rizarri</h3>
+              <p class="educator-role">DJ Education</p>
+            </div>
+          </div>
         </div>
         <div class="prog-info-card">
           <div class="prog-info-card-header">
@@ -82,10 +90,6 @@
             <div class="prog-info-row">
               <span class="prog-info-row-label">Format</span>
               <span class="prog-info-row-value">1-on-1 Mentorship</span>
-            </div>
-            <div class="prog-info-row">
-              <span class="prog-info-row-label">Category</span>
-              <span class="prog-info-row-value">Mixroom DJ Education</span>
             </div>
             <div class="prog-info-row">
               <span class="prog-info-row-label">Tracks</span>
@@ -148,7 +152,7 @@
         <a href="programs.html" class="prog-back-link">← Back to Programs</a>
         <p class="prog-batch-label">Next Batch</p>
         <h2 class="prog-batch-heading">Stay Tuned.</h2>
-        <p class="prog-batch-sub">The next run of Mixroom Mastery is being planned. Follow us on Facebook to be the first to know when enrollment opens, or send us a message if you have questions.</p>
+        <p class="prog-batch-sub">The next run is being planned. Follow us on Facebook to be the first to know when enrollment opens.</p>
       </div>
       <div class="prog-coming-soon-block">
         <span class="prog-batch-badge badge-upcoming">Coming Soon</span>
@@ -178,7 +182,11 @@
     <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><span class="footer-copy">© 2027 22 Tango Creative School. All Rights Reserved.</span><div class="footer-legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="cookie-policy.html">Cookie Policy</a></div></div></div></div>
   </footer>
 
+  <!-- Phones only: stays on screen between the banner and the sign-up section -->
+  <a href="#register" class="btn btn-primary prog-sticky-cta" hidden>Get Updates</a>
+
   <script src="assets/web/covered.js"></script>
+  <script src="assets/web/program-page.js"></script>
   <script>
     // Mobile navigation toggle
     const toggleBtn = document.querySelector('.mobile-nav-toggle');

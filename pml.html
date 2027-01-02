@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
-<body>
+<body class="prog-compact">
 
   <!-- HEADER -->
   <header id="header" role="banner">
@@ -55,6 +55,8 @@
       <h1 class="prog-hero-title"><img src="PML LOGO.svg" alt="PML, Personalized Music Learning" class="prog-hero-logo" /></h1>
       <p class="prog-hero-tagline">The 10-Session Mastery Package · 4–5 Week Intensive</p>
       <span class="prog-hero-badge">10 Sessions · 1-on-1</span>
+      <p class="prog-hero-next">Voice, guitar, drums, violin and bass</p>
+      <a href="#register" class="btn btn-primary prog-hero-cta">Secure Your Spot</a>
     </div>
   </section>
 
@@ -65,9 +67,33 @@
         <div>
           <p class="prog-overview-label">About This Program</p>
           <h2 class="prog-overview-heading">High-Touch.<br />No Pressure.</h2>
-          <p class="prog-overview-body">PML, Personalized Music Learning is our flagship 1-on-1 program. It is not a one-size-fits-all curriculum. It is a structured, 10-session intensive built around your current skill level, your chosen instrument, and your specific goals, with a clear trajectory and measurable milestones from day one.</p>
-          <p class="prog-overview-body">Every session builds on the last. You will never be handed a worksheet and left to figure it out. Your mentor knows where you're going before you even sit down. Spread over 4 to 5 weeks, the program is intensive enough to create real growth, and structured enough to make that growth visible.</p>
-          <p class="prog-overview-body">And unlike traditional music schools, there is no recital. No stage. No public performance. Your milestone stays between you and the studio, a private proof of growth, on your terms.</p>
+          <p class="prog-overview-body">Ten 1-on-1 sessions over 4 to 5 weeks, built around your instrument, your level and your goals. No recital, no stage and no public performance.</p>
+          <div class="educators is-three">
+            <p class="educator-label">Meet the educators</p>
+            <ul>
+              <li class="educator">
+                <img class="educator-photo" src="assets/web/instructor-apple.webp" alt="Apple Abarquez" width="640" height="738" decoding="async" />
+                <div class="educator-info">
+                  <h3 class="educator-name">Apple Abarquez</h3>
+                  <p class="educator-role">Voice Development</p>
+                </div>
+              </li>
+              <li class="educator">
+                <img class="educator-photo" src="assets/web/instructor-mark.webp" alt="Mark Abelita" width="640" height="738" decoding="async" />
+                <div class="educator-info">
+                  <h3 class="educator-name">Mark Abelita</h3>
+                  <p class="educator-role">Instruments Skill Development</p>
+                </div>
+              </li>
+              <li class="educator">
+                <img class="educator-photo" src="assets/web/instructor-grant.webp" alt="Grant Gascon" width="640" height="800" decoding="async" />
+                <div class="educator-info">
+                  <h3 class="educator-name">Grant Gascon</h3>
+                  <p class="educator-role">Beginner &amp; Intermediate Guitar</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
         <div class="prog-info-card">
           <div class="prog-info-card-header">
@@ -86,10 +112,6 @@
             <div class="prog-info-row">
               <span class="prog-info-row-label">Format</span>
               <span class="prog-info-row-value">1-on-1 Mentorship</span>
-            </div>
-            <div class="prog-info-row">
-              <span class="prog-info-row-label">Category</span>
-              <span class="prog-info-row-value">Personalized Music Learning</span>
             </div>
             <div class="prog-info-row">
               <span class="prog-info-row-label">Experience</span>
@@ -142,7 +164,7 @@
       <div class="prog-form-inner">
         <a href="programs.html" class="prog-back-link">← Back to Programs</a>
         <p class="prog-form-label">Registration</p>
-        <h2 class="prog-form-heading">Secure Your<br />Spot.</h2>
+        <h2 class="prog-form-heading">Secure Your Spot.</h2>
         <p class="prog-form-sub">Fill out the form and we'll reach out within 24&#8288;–&#8288;48 hours to schedule your intake session and confirm your instrument.</p>
         <div class="prog-form-submit">
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSflkTXXlQvt5TeiPdUI-GZLQrWthDHEiznn1msaETKWYKX7eQ/viewform" target="_blank" rel="noopener" class="btn btn-primary">Register Now →</a>
@@ -172,7 +194,11 @@
     <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><span class="footer-copy">© 2027 22 Tango Creative School. All Rights Reserved.</span><div class="footer-legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund-policy.html">Refunds</a><a href="cookie-policy.html">Cookies</a></div></div></div></div>
   </footer>
 
+  <!-- Phones only: stays on screen between the banner and the sign-up section -->
+  <a href="#register" class="btn btn-primary prog-sticky-cta" hidden>Secure Your Spot</a>
+
   <script src="assets/web/covered.js"></script>
+  <script src="assets/web/program-page.js"></script>
   <script>
     // Mobile navigation toggle
     const toggleBtn = document.querySelector('.mobile-nav-toggle');

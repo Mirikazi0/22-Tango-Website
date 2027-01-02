@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
-<body style="--page-accent:#FFD60A;--page-accent-lt:rgba(255,214,10,0.12);--page-accent-text:#1A1209;">
+<body class="prog-compact" style="--page-accent:#FFD60A;--page-accent-lt:rgba(255,214,10,0.12);--page-accent-text:#1A1209;">
 
   <!-- HEADER -->
   <header id="header" role="banner">
@@ -56,7 +56,9 @@
     <div class="container">
       <h1 class="prog-hero-title"><img src="SONG STUDIO logo.svg" alt="Song Studio" class="prog-hero-logo" /></h1>
       <p class="prog-hero-tagline">A Songwriting Course</p>
-      <span class="prog-hero-badge">4 Days · Group</span>
+      <span class="prog-hero-badge">4 Days · Group · ₱5,000</span>
+      <p class="prog-hero-next">Next batch starts <span data-next-batch>February 20, 2027</span></p>
+      <a href="#register" class="btn btn-primary prog-hero-cta">Choose Your Batch</a>
     </div>
   </section>
 
@@ -69,9 +71,15 @@
         <div>
           <p class="prog-overview-label">About This Program</p>
           <h2 class="prog-overview-heading">Write Your First<br />Real Song.</h2>
-          <p class="prog-overview-body">Song Studio is a 4-day intensive that bridges the gap between listening to music and making it. We start with the structural architecture, verse, chorus, bridge, and the mechanics of a hook, before moving into the deeply personal work of lyric writing.</p>
-          <p class="prog-overview-body">Every session is built around real writing. You won't just learn theory; you'll be in the room, writing, getting feedback, and refining your ideas with hands-on mentorship from working songwriters. The goal is a recorded demo of your own song by the end of Day 4.</p>
-          <p class="prog-overview-body">This program is for beginners who have always wanted to write, and for existing musicians who have ideas but don't know how to structure them. If you've ever hummed a melody in the shower and thought "that could be a song", this is your room.</p>
+          <p class="prog-overview-body">Learn how songs are built, then write your own with feedback from working songwriters. For beginners and musicians with unfinished ideas.</p>
+          <div class="educator">
+            <img class="educator-photo" src="assets/web/instructor-cattski.webp" alt="Cattski Espina" width="640" height="738" decoding="async" />
+            <div class="educator-info">
+              <p class="educator-label">Meet your educator</p>
+              <h3 class="educator-name">Cattski Espina</h3>
+              <p class="educator-role">Songwriting</p>
+            </div>
+          </div>
         </div>
 
         <!-- Right: Info Card -->
@@ -88,10 +96,6 @@
             <div class="prog-info-row">
               <span class="prog-info-row-label">Format</span>
               <span class="prog-info-row-value">Group Cohort</span>
-            </div>
-            <div class="prog-info-row">
-              <span class="prog-info-row-label">Category</span>
-              <span class="prog-info-row-value">Group Cohorts &amp; Programs</span>
             </div>
             <div class="prog-info-row">
               <span class="prog-info-row-label">Experience</span>
@@ -170,10 +174,10 @@
         <a href="programs.html" class="prog-back-link">← Back to Programs</a>
         <p class="prog-batch-label">2027 Schedule</p>
         <h2 class="prog-batch-heading">Choose Your Batch.</h2>
-        <p class="prog-batch-sub">Enrollment is open for our 2027 Song Studio runs at Room Eleven Studios, The Annex, Mango Square Mall. Pick a batch below to reserve your seat.</p>
+        <p class="prog-batch-sub">Room Eleven Studios, The Annex, Mango Square Mall</p>
       </div>
       <div class="prog-batch-row">
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-02-20">
           <a href="assets/batches/song-studio-batch-8-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/song-studio-batch-8-2027-thumb.webp" alt="Song Studio Batch 8 poster: 4-day intensive songwriting course, February 20, 21, 27 &amp; 28, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -185,7 +189,7 @@
             <a href="https://forms.gle/WrwhBWBtJUit9JbG6" target="_blank" rel="noopener" class="btn-waitlist">Register Now →</a>
           </div>
         </div>
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-06-19">
           <a href="assets/batches/song-studio-batch-9-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/song-studio-batch-9-2027-thumb.webp" alt="Song Studio Batch 9 poster: 4-day intensive songwriting course, June 19, 20, 26 &amp; 27, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -197,7 +201,7 @@
             <a href="https://forms.gle/b3JeLCK7ev9AKtb66" target="_blank" rel="noopener" class="btn-waitlist">Register Now →</a>
           </div>
         </div>
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-09-18">
           <a href="assets/batches/song-studio-batch-10-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/song-studio-batch-10-2027-thumb.webp" alt="Song Studio Batch 10 poster: 4-day intensive songwriting course, September 18, 19, 25 &amp; 26, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -263,7 +267,11 @@
     </div>
   </footer>
 
+  <!-- Phones only: stays on screen between the banner and the batches -->
+  <a href="#register" class="btn btn-primary prog-sticky-cta" hidden>Choose Your Batch</a>
+
   <script src="assets/web/covered.js"></script>
+  <script src="assets/web/program-page.js"></script>
   <script>
     // Mobile navigation toggle
     const toggleBtn = document.querySelector('.mobile-nav-toggle');

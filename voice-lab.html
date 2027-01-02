@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
-<body style="--page-accent:#C4B5FD;--page-accent-lt:rgba(196,181,253,0.12);--page-accent-text:#1A1209;">
+<body class="prog-compact" style="--page-accent:#C4B5FD;--page-accent-lt:rgba(196,181,253,0.12);--page-accent-text:#1A1209;">
 
   <!-- HEADER -->
   <header id="header" role="banner">
@@ -56,7 +56,9 @@
     <div class="container">
       <h1 class="prog-hero-title"><img src="Voicelab logo.svg" alt="Voice Lab" class="prog-hero-logo" /></h1>
       <p class="prog-hero-tagline">A Voice Acting &amp; Voice-Over Course</p>
-      <span class="prog-hero-badge">2 Days · Group</span>
+      <span class="prog-hero-badge">2 Days · Group · ₱4,000</span>
+      <p class="prog-hero-next">Next batch starts <span data-next-batch>March 27, 2027</span></p>
+      <a href="#register" class="btn btn-primary prog-hero-cta">Choose Your Batch</a>
     </div>
   </section>
 
@@ -67,9 +69,26 @@
         <div>
           <p class="prog-overview-label">About This Program</p>
           <h2 class="prog-overview-heading">Your Voice<br />Is The Instrument.</h2>
-          <p class="prog-overview-body">Voice Lab is a 2-day intensive course that treats the human voice as the most dynamic, expressive instrument in existence, and teaches you how to use it with intention. Whether you want to step into voice-over work, commercial recording, or simply become a more compelling speaker, this program builds your technical and artistic foundation.</p>
-          <p class="prog-overview-body">We cover the full emotional spectrum of vocal performance through live script analysis and character delivery, alongside essential studio skills: microphone technique, proximity effect, home setups, and navigating a professional recording environment as a vocal talent.</p>
-          <p class="prog-overview-body">You'll leave with a short voice-over demo recorded inside a professional studio, a tangible first piece for your portfolio.</p>
+          <p class="prog-overview-body">Learn to read a script, deliver a character and use a studio microphone well. For future voice actors and anyone who wants to be a more compelling speaker.</p>
+          <div class="educators">
+            <p class="educator-label">Meet your educators</p>
+            <ul>
+              <li class="educator">
+                <img class="educator-photo" src="assets/web/instructor-claire.webp" alt="Claire Godilla" width="640" height="738" decoding="async" />
+                <div class="educator-info">
+                  <h3 class="educator-name">Claire Godilla</h3>
+                  <p class="educator-role">Voice Acting and Voice Work</p>
+                </div>
+              </li>
+              <li class="educator">
+                <img class="educator-photo" src="assets/web/instructor-earnest.webp" alt="Earnest Buzon" width="640" height="738" decoding="async" />
+                <div class="educator-info">
+                  <h3 class="educator-name">Earnest Buzon</h3>
+                  <p class="educator-role">Voice Acting</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
         <div class="prog-info-card">
           <div class="prog-info-card-header">
@@ -84,10 +103,6 @@
             <div class="prog-info-row">
               <span class="prog-info-row-label">Format</span>
               <span class="prog-info-row-value">Group Cohort</span>
-            </div>
-            <div class="prog-info-row">
-              <span class="prog-info-row-label">Category</span>
-              <span class="prog-info-row-value">Group Cohorts &amp; Programs</span>
             </div>
             <div class="prog-info-row">
               <span class="prog-info-row-label">Experience</span>
@@ -157,10 +172,10 @@
         <a href="programs.html" class="prog-back-link">← Back to Programs</a>
         <p class="prog-batch-label">2027 Schedule</p>
         <h2 class="prog-batch-heading">Choose Your Batch.</h2>
-        <p class="prog-batch-sub">Enrollment is open for our 2027 Voice Lab runs at Room Eleven Studios, The Annex, Mango Square Mall. Pick a batch below to reserve your seat.</p>
+        <p class="prog-batch-sub">Room Eleven Studios, The Annex, Mango Square Mall</p>
       </div>
       <div class="prog-batch-row">
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-03-27">
           <a href="assets/batches/voice-lab-batch-9-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/voice-lab-batch-9-2027-thumb.webp" alt="Voice Lab Batch 9 poster: 2-day intensive voice over and acting course, March 27 &amp; 28, 2027, 10:30 AM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -172,7 +187,7 @@
             <a href="https://forms.gle/UqGvzbjDCbJG1b42A" target="_blank" rel="noopener" class="btn-waitlist">Register Now →</a>
           </div>
         </div>
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-10-16">
           <a href="assets/batches/voice-lab-batch-10-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/voice-lab-batch-10-2027-thumb.webp" alt="Voice Lab Batch 10 poster: 2-day intensive voice over and acting course, October 16 &amp; 17, 2027, 10:30 AM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -184,7 +199,7 @@
             <a href="https://forms.gle/49vMHUXgY993EKEy6" target="_blank" rel="noopener" class="btn-waitlist">Register Now →</a>
           </div>
         </div>
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-12-11">
           <a href="assets/batches/voice-lab-batch-11-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/voice-lab-batch-11-2027-thumb.webp" alt="Voice Lab Batch 11 poster: 2-day intensive voice over and acting course, December 11 &amp; 12, 2027, 10:30 AM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -233,7 +248,11 @@
     <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><span class="footer-copy">© 2027 22 Tango Creative School. All Rights Reserved.</span><div class="footer-legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="cookie-policy.html">Cookie Policy</a></div></div></div></div>
   </footer>
 
+  <!-- Phones only: stays on screen between the banner and the batches -->
+  <a href="#register" class="btn btn-primary prog-sticky-cta" hidden>Choose Your Batch</a>
+
   <script src="assets/web/covered.js"></script>
+  <script src="assets/web/program-page.js"></script>
   <script>
     // Mobile navigation toggle
     const toggleBtn = document.querySelector('.mobile-nav-toggle');

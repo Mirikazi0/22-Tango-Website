@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
-<body style="--page-accent:#7DD3FC;--page-accent-lt:rgba(125,211,252,0.12);--page-accent-text:#1A1209;">
+<body class="prog-compact" style="--page-accent:#7DD3FC;--page-accent-lt:rgba(125,211,252,0.12);--page-accent-text:#1A1209;">
 
   <!-- HEADER -->
   <header id="header" role="banner">
@@ -56,7 +56,9 @@
     <div class="container">
       <h1 class="prog-hero-title"><img src="MIXROOM LOGO.svg" alt="Mixroom" class="prog-hero-logo" /></h1>
       <p class="prog-hero-tagline">Introduction to DJing</p>
-      <span class="prog-hero-badge">1 Day · Group Class</span>
+      <span class="prog-hero-badge">1 Day · Group Class · ₱3,000</span>
+      <p class="prog-hero-next">Next batch: <span data-next-batch>March 6, 2027</span></p>
+      <a href="#register" class="btn btn-primary prog-hero-cta">Choose Your Batch</a>
     </div>
   </section>
 
@@ -67,9 +69,15 @@
         <div>
           <p class="prog-overview-label">About This Program</p>
           <h2 class="prog-overview-heading">Step Behind<br />The Decks.</h2>
-          <p class="prog-overview-body">Mixroom is a one-day group class designed to give anyone with a curiosity for DJing a real, hands-on introduction to the craft. No prior experience required, just an open ear and the willingness to get behind real DJ equipment.</p>
-          <p class="prog-overview-body">The session is collaborative and high-energy. We start with the theory, tempo, BPM, beatmatching, and how a DJ structures the arc of a set, then move immediately into practice on CDJs and a DJ mixer.</p>
-          <p class="prog-overview-body">By the end of the day, you'll have mixed your first tracks, understand the layout and function of DJ equipment, and have a clear picture of what it would take to develop this further through Mixroom Mastery.</p>
+          <p class="prog-overview-body">Learn tempo, beatmatching and how a set is built, then practice on real CDJs and a DJ mixer. No experience needed.</p>
+          <div class="educator">
+            <img class="educator-photo" src="assets/web/instructor-patrick.webp" alt="Patrick Rizarri" width="640" height="738" decoding="async" />
+            <div class="educator-info">
+              <p class="educator-label">Meet your educator</p>
+              <h3 class="educator-name">Patrick Rizarri</h3>
+              <p class="educator-role">DJ Education</p>
+            </div>
+          </div>
         </div>
         <div class="prog-info-card">
           <div class="prog-info-card-header">
@@ -84,10 +92,6 @@
             <div class="prog-info-row">
               <span class="prog-info-row-label">Format</span>
               <span class="prog-info-row-value">Group Class</span>
-            </div>
-            <div class="prog-info-row">
-              <span class="prog-info-row-label">Category</span>
-              <span class="prog-info-row-value">Mixroom DJ Education</span>
             </div>
             <div class="prog-info-row">
               <span class="prog-info-row-label">Experience</span>
@@ -154,10 +158,10 @@
         <a href="programs.html" class="prog-back-link">← Back to Programs</a>
         <p class="prog-batch-label">2027 Schedule</p>
         <h2 class="prog-batch-heading">Choose Your Batch.</h2>
-        <p class="prog-batch-sub">Enrollment is open for our 2027 Mixroom Intro to DJing runs at Room Eleven Studios, The Annex, Mango Square Mall. Pick a batch below to reserve your seat.</p>
+        <p class="prog-batch-sub">Room Eleven Studios, The Annex, Mango Square Mall</p>
       </div>
       <div class="prog-batch-row">
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-03-06">
           <a href="assets/batches/mixroom-batch-7-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/mixroom-batch-7-2027-thumb.webp" alt="Mixroom: Intro to DJing Batch 7 poster: 1-day group session with Patrick Rizarri, March 6, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -169,7 +173,7 @@
             <a href="https://forms.gle/xMAuYHbuzyDNAujX8" target="_blank" rel="noopener" class="btn-waitlist">Register Now →</a>
           </div>
         </div>
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-05-15">
           <a href="assets/batches/mixroom-batch-8-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/mixroom-batch-8-2027-thumb.webp" alt="Mixroom: Intro to DJing Batch 8 poster: 1-day group session with Patrick Rizarri, May 15, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -181,7 +185,7 @@
             <a href="https://forms.gle/qWR13Ku5e51R4kg68" target="_blank" rel="noopener" class="btn-waitlist">Register Now →</a>
           </div>
         </div>
-        <div class="prog-batch-card upcoming">
+        <div class="prog-batch-card upcoming" data-start="2027-09-04">
           <a href="assets/batches/mixroom-batch-9-2027.jpg" target="_blank" rel="noopener" class="prog-batch-img" title="View full poster">
             <img src="assets/web/mixroom-batch-9-2027-thumb.webp" alt="Mixroom: Intro to DJing Batch 9 poster: 1-day group session with Patrick Rizarri, September 4, 2027, 1:00 PM – 6:00 PM, Room Eleven Studios, Cebu City" width="400" height="500" loading="lazy" decoding="async" />
           </a>
@@ -217,7 +221,11 @@
     <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><span class="footer-copy">© 2027 22 Tango Creative School. All Rights Reserved.</span><div class="footer-legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund-policy.html">Refunds</a><a href="cookie-policy.html">Cookies</a></div></div></div></div>
   </footer>
 
+  <!-- Phones only: stays on screen between the banner and the batches -->
+  <a href="#register" class="btn btn-primary prog-sticky-cta" hidden>Choose Your Batch</a>
+
   <script src="assets/web/covered.js"></script>
+  <script src="assets/web/program-page.js"></script>
   <script>
     // Mobile navigation toggle
     const toggleBtn = document.querySelector('.mobile-nav-toggle');
